@@ -1,0 +1,25 @@
+[project]
+name = "confluence-rag-chatbot-backend"
+version = "0.1.0"
+description = "Backend scaffold for a Confluence-backed RAG chatbot."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.116,<1.0",
+    "uvicorn[standard]>=0.35,<1.0",
+    "httpx>=0.28,<1.0",
+    "pydantic>=2.11,<3.0",
+    "beautifulsoup4>=4.13,<5.0",
+    "atlassian-python-api>=4.0,<5.0",
+    "redis>=5.0,<6.0",
+    "psycopg[binary]>=3.1,<4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+

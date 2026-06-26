@@ -1,0 +1,22 @@
+[31m✖[39m Building... [31m[FAILED: spawn EPERM][39m
+C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\rxjs\dist\cjs\internal\util\reportUnhandledError.js:13
+            throw err;
+            ^
+
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at Object.spawn (node:child_process:753:9)
+    at ensureServiceIsRunning (C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\esbuild\lib\main.js:2268:29)
+    at context (C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\esbuild\lib\main.js:2167:33)
+    at #performBundle (C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\@angular\build\src\tools\esbuild\bundler-context.js:164:68)
+    at BundlerContext.bundle (C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\@angular\build\src\tools\esbuild\bundler-context.js:137:49)
+    at C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\@angular\build\src\tools\esbuild\bundler-context.js:66:28
+    at Array.map (<anonymous>)
+    at BundlerContext.bundleAll (C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\@angular\build\src\tools\esbuild\bundler-context.js:62:67)
+    at executeBuild (C:\Users\AbdulSuleman\Desktop\Data Engineering Upskill Projects\dodokpo-rag-system\fe-chatbot\node_modules\@angular\build\src\builders\application\execute-build.js:110:65) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'spawn'
+}
+
+Node.js v22.12.0

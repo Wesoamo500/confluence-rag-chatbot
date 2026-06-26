@@ -1,0 +1,229 @@
+﻿
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Conversation navigation">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2h9A2.5 2.5 0 0 1 19 4.5v15a1 1 0 0 1-1.55.84L12 16.77l-5.45 3.57A1 1 0 0 1 5 19.5v-15Zm2.5-.5a.5.5 0 0 0-.5.5v13.15l4.45-2.91a1 1 0 0 1 1.1 0L17 17.65V4.5a.5.5 0 0 0-.5-.5h-9Z"/></svg>
+      </div>
+      <div>
+        <p class="eyebrow">Confluence RAG</p>
+        <h1>Dodokpo Docs Assistant</h1>
+      </div>
+    </div>
+
+    <div class="health-card" [class.health-card--ok]="healthTone() === 'healthy'" [class.health-card--warn]="healthTone() === 'warning'">
+      <div>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{{ healthLabel() }}</span>
+      </div>
+      <button class="icon-button" type="button" aria-label="Refresh backend health" (click)="checkHealth()" [disabled]="isCheckingHealth()">
+        <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.45 5.08 1 1 0 1 0-1.86.74A6 6 0 1 1 12 6c1.3 0 2.55.42 3.58 1.17L13 9.75V11h6V5h-1.25l-.1 1.35Z"/></svg>
+      </button>
+    </div>
+
+    <button class="primary-button full-width" type="button" (click)="newConversation()">
+      <svg viewBox="0 0 24 24"><path d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z"/></svg>
+      New chat
+    </button>
+
+    <nav class="conversation-list" aria-label="Saved conversations">
+      @for (conversation of conversations(); track trackConversation($index, conversation)) {
+        <button class="conversation-item" type="button" [class.is-active]="conversation.id === activeConversationId()" (click)="selectConversation(conversation.id)">
+          <span>{{ conversation.title }}</span>
+          <small>{{ conversation.messages.length }} messages</small>
+        </button>
+        <button class="delete-chat" type="button" aria-label="Delete conversation" (click)="deleteConversation(conversation.id)">
+          <svg viewBox="0 0 24 24"><path d="M9 3a1 1 0 0 0-1 1v1H5a1 1 0 1 0 0 2h1v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7h1a1 1 0 1 0 0-2h-3V4a1 1 0 0 0-1-1H9Zm1 2h4v1h-4V5Zm-2 2h8v12H8V7Zm2 2a1 1 0 0 0-1 1v6a1 1 0 1 0 2 0v-6a1 1 0 0 0-1-1Zm4 0a1 1 0 0 0-1 1v6a1 1 0 1 0 2 0v-6a1 1 0 0 0-1-1Z"/></svg>
+        </button>
+      }
+    </nav>
+
+    <div class="sidebar-stats">
+      <div><strong>{{ conversations().length }}</strong><span>Chats</span></div>
+      <div><strong>{{ totalCitations() }}</strong><span>Sources</span></div>
+    </div>
+  </aside>
+
+  <main class="chat-workspace">
+    <header class="chat-header">
+      <div>
+        <p class="eyebrow">Ask indexed Confluence pages</p>
+        <h2>{{ activeConversation().title || 'New chat' }}</h2>
+      </div>
+      <div class="header-actions">
+        <label class="compact-field">
+          <span>Space</span>
+          <input type="text" [ngModel]="spaceFilter()" (ngModelChange)="setSpaceFilter($event)" placeholder="All" maxlength="16" />
+        </label>
+        <button class="secondary-button" type="button" (click)="exportConversation()" [disabled]="activeMessages().length === 0">
+          <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 17a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1Z"/></svg>
+          Export
+        </button>
+        <button class="secondary-button" type="button" (click)="clearConversation()" [disabled]="activeMessages().length === 0">Clear</button>
+      </div>
+    </header>
+    <section class="message-stream" aria-live="polite">
+      @if (activeMessages().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-3.7l-4.64 3.71A1 1 0 0 1 7 18.93V16a3 3 0 0 1-3-3V5Zm3-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h1a1 1 0 0 1 1 1v1.85l3.34-2.67A1 1 0 0 1 13 14h4a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H7Z"/></svg>
+          </div>
+          <h3>Start with a question from your indexed Confluence pages.</h3>
+          <p>Answers include source cards when the backend returns citations.</p>
+          <div class="quick-grid">
+            @for (prompt of quickPrompts; track prompt[0]) {
+              <button type="button" (click)="setPrompt(prompt[1])">{{ prompt[0] }}</button>
+            }
+          </div>
+        </div>
+      }
+
+      @for (message of activeMessages(); track trackMessage($index, message)) {
+        <article class="message" [class.message--user]="message.role === 'user'" [class.message--assistant]="message.role === 'assistant'" [class.message--system]="message.role === 'system'">
+          <div class="message-avatar" aria-hidden="true">
+            @if (message.role === 'assistant') {
+              <svg viewBox="0 0 24 24"><path d="M12 2a1 1 0 0 1 1 1v1h2a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-.17l-2.22 2.22a1 1 0 0 1-1.42 0L8.97 18H9a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h2V3a1 1 0 0 1 1-1ZM9 6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h.38a1 1 0 0 1 .7.3L12 18.18l1.92-1.9a1 1 0 0 1 .7-.29H15a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H9Zm1 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm4 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+            } @else if (message.role === 'user') {
+              <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.24-8 5v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1c0-2.76-3.58-5-8-5Z"/></svg>
+            } @else {
+              <svg viewBox="0 0 24 24"><path d="M11 7a1 1 0 1 1 2 0v6a1 1 0 1 1-2 0V7Zm1 10a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 12 17Zm0-15 10 18H2L12 2Z"/></svg>
+            }
+          </div>
+          <div class="message-body">
+            <div class="message-meta">
+              <strong>{{ message.role === 'assistant' ? 'Assistant' : message.role === 'user' ? 'You' : 'System' }}</strong>
+              <span>{{ formatDate(message.createdAt) }}</span>
+              @if (message.latencyMs) { <span>{{ message.latencyMs }} ms</span> }
+            </div>
+            <p [innerHTML]="message.role === 'assistant' ? renderContent(message) : message.content"></p>
+            @if (message.citations?.length) {
+              <div class="inline-sources">
+                @for (citation of message.citations; track trackCitation($index, citation)) {
+                  <a [href]="citation.url || null" target="_blank" rel="noreferrer" [class.is-disabled]="!citation.url">
+                    <span>{{ citation.title }}</span>
+                    @if (citation.space_key) { <small>{{ citation.space_key }}</small> }
+                  </a>
+                }
+              </div>
+            }
+            @if (message.role === 'assistant') {
+              <div class="message-actions">
+                <button type="button" (click)="copyMessage(message)">Copy</button>
+                <button type="button" [class.is-selected]="message.feedback === 'helpful'" (click)="submitFeedback(message, true)">Helpful</button>
+                <button type="button" [class.is-selected]="message.feedback === 'not-helpful'" (click)="submitFeedback(message, false)">Not helpful</button>
+              </div>
+            }
+          </div>
+        </article>
+      }
+
+      @if (isSending()) {
+        <div class="message message--assistant is-loading">
+          <div class="message-avatar" aria-hidden="true"></div>
+          <div class="message-body">
+            @if (streamingContent()) {
+              <p>{{ streamingContent() }}</p>
+            } @else {
+              <span class="loading-bar"></span><span class="loading-bar short"></span>
+            }
+          </div>
+        </div>
+      }
+    </section>
+
+    <footer class="composer-panel">
+      <div class="composer-prompts">
+        @for (prompt of quickPrompts; track prompt[0]) {
+          <button type="button" (click)="setPrompt(prompt[1])">{{ prompt[0] }}</button>
+        }
+      </div>
+      <label class="composer" aria-label="Ask a Confluence question">
+        <textarea [ngModel]="draft()" (ngModelChange)="draft.set($event)" (keydown)="onComposerKeydown($event)" rows="3" placeholder="Ask about indexed Confluence content..."></textarea>
+        <button class="send-button" type="button" (click)="sendMessage()" [disabled]="!draft().trim() || isSending()" aria-label="Send message">
+          <svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3 10l10 2-10 2 .4 6.4Z"/></svg>
+        </button>
+      </label>
+    </footer>
+  </main>
+  <aside class="ops-panel" aria-label="RAG operations">
+    <div class="panel-tabs" role="tablist" aria-label="Operations panels">
+      <button type="button" [class.is-active]="activePanel() === 'sources'" (click)="setPanel('sources')">Sources</button>
+      <button type="button" [class.is-active]="activePanel() === 'ingest'" (click)="setPanel('ingest')">Ingest</button>
+      <button type="button" [class.is-active]="activePanel() === 'settings'" (click)="setPanel('settings')">Settings</button>
+    </div>
+
+    @if (activePanel() === 'sources') {
+      <section class="panel-section">
+        <div class="section-heading"><p class="eyebrow">Latest answer</p><h3>Source evidence</h3></div>
+        @if (latestAssistant()?.queryId) {
+          <dl class="metric-list">
+            <div><dt>Query ID</dt><dd>{{ latestAssistant()?.queryId }}</dd></div>
+            <div><dt>Latency</dt><dd>{{ latestAssistant()?.latencyMs || 0 }} ms</dd></div>
+            <div><dt>Citations</dt><dd>{{ latestCitations().length }}</dd></div>
+          </dl>
+        }
+        <div class="source-list">
+          @for (citation of latestCitations(); track trackCitation($index, citation)) {
+            <article class="source-card">
+              <div>
+                <span class="source-index">{{ $index + 1 }}</span>
+                @if (citation.score !== undefined) { <span class="score">{{ citation.score | number: '1.2-2' }}</span> }
+              </div>
+              <h4>{{ citation.title }}</h4>
+              @if (citation.excerpt) { <p>{{ citation.excerpt }}</p> }
+              <div class="source-meta">
+                @if (citation.space_key) { <span>{{ citation.space_key }}</span> }
+                @if (citation.page_id) { <span>Page {{ citation.page_id }}</span> }
+              </div>
+              @if (citation.url) { <a [href]="citation.url" target="_blank" rel="noreferrer">Open in Confluence</a> }
+            </article>
+          } @empty {
+            <p class="muted">Ask a question to see citations returned by the backend.</p>
+          }
+        </div>
+      </section>
+    }
+
+    @if (activePanel() === 'ingest') {
+      <section class="panel-section">
+        <div class="section-heading"><p class="eyebrow">Manual sync</p><h3>Confluence ingestion</h3></div>
+        <form class="stack" (submit)="$event.preventDefault(); ingestSpaceNow()">
+          <label class="field"><span>Space key</span><input type="text" [ngModel]="ingestSpace()" (ngModelChange)="ingestSpace.set($event)" name="spaceKey" placeholder="ENG" /></label>
+          <button class="primary-button" type="submit" [disabled]="isIngesting()">Ingest space</button>
+        </form>
+        <div class="divider-line"></div>
+        <form class="stack" (submit)="$event.preventDefault(); ingestCreatorNow()">
+          <label class="field"><span>Creator account ID</span><input type="text" [ngModel]="creatorAccountId()" (ngModelChange)="creatorAccountId.set($event)" name="creatorAccountId" placeholder="Optional" /></label>
+          <label class="field"><span>Space keys</span><input type="text" [ngModel]="creatorSpaces()" (ngModelChange)="creatorSpaces.set($event)" name="creatorSpaces" placeholder="ENG,OPS" /></label>
+          <label class="checkbox-row"><input type="checkbox" [ngModel]="includeArchivedSpaces()" (ngModelChange)="setIncludeArchivedSpaces($event)" name="archived" /> Include archived spaces</label>
+          <button class="secondary-button" type="submit" [disabled]="isIngesting()">Ingest by creator</button>
+        </form>
+        @if (isIngesting()) { <p class="muted">Ingestion is running. Keep the backend process open.</p> }
+      </section>
+    }
+
+    @if (activePanel() === 'settings') {
+      <section class="panel-section">
+        <div class="section-heading"><p class="eyebrow">Runtime</p><h3>Backend connection</h3></div>
+        <label class="field"><span>API base URL</span><input type="url" [ngModel]="apiBase()" (ngModelChange)="setApiBase($event)" /></label>
+        <label class="field"><span>Default space filter</span><input type="text" [ngModel]="spaceFilter()" (ngModelChange)="setSpaceFilter($event)" placeholder="All spaces" /></label>
+        <button class="secondary-button" type="button" (click)="checkHealth()" [disabled]="isCheckingHealth()">Run health check</button>
+        <div class="health-table">
+          @if (health()) {
+            @for (check of health()!.checks | keyvalue; track check.key) {
+              <div><span>{{ check.key }}</span><strong>{{ check.value }}</strong></div>
+            }
+          } @else {
+            <p class="muted">No health data loaded yet.</p>
+          }
+        </div>
+      </section>
+    }
+  </aside>
+</div>
+
+<div class="toast-region" aria-live="assertive" aria-label="Notifications">
+  @for (toast of toasts(); track trackToast($index, toast)) {
+    <div class="toast" [class.toast--success]="toast.tone === 'success'" [class.toast--error]="toast.tone === 'error'">{{ toast.message }}</div>
+  }
+</div>

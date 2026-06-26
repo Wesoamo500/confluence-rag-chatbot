@@ -1,0 +1,9 @@
+fastapi<1.0,>=0.116
+uvicorn[standard]<1.0,>=0.35
+httpx<1.0,>=0.28
+pydantic<3.0,>=2.11
+beautifulsoup4<5.0,>=4.13
+atlassian-python-api<5.0,>=4.0
+
+[dev]
+pytest<9.0,>=8.0
