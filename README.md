@@ -1,6 +1,7 @@
 # Complete Guide to RAG (Retrieval-Augmented Generation)
 
 ## Table of Contents
+
 1. [What is RAG?](#what-is-rag)
 2. [Why Do We Need RAG?](#why-do-we-need-rag)
 3. [Core Components](#core-components)
@@ -16,6 +17,7 @@
 ## What is RAG?
 
 **RAG (Retrieval-Augmented Generation)** is like having a super-smart assistant that can:
+
 1. **Remember everything** it has read (Retrieval)
 2. **Find relevant information** quickly when you ask questions
 3. **Generate intelligent answers** using both its knowledge and the specific information it found
@@ -28,7 +30,7 @@ graph LR
     B --> C[Find Relevant Info]
     C --> D[AI Generates Answer]
     D --> E[Smart Response]
-    
+
     style A fill:#e1f5fe
     style E fill:#e8f5e8
 ```
@@ -38,11 +40,13 @@ graph LR
 ## Why Do We Need RAG?
 
 ### The Problem with Traditional AI
+
 - **Knowledge Cutoff**: AI models are trained on data up to a specific date
 - **No Access to Private Data**: Can't access your company documents, databases, or recent information
 - **Hallucination**: Sometimes makes up answers that sound correct but are wrong
 
 ### How RAG Solves These Problems
+
 - **Always Up-to-Date**: Uses your latest documents and data
 - **Factual Accuracy**: Answers are based on real documents you provide
 - **Transparency**: Shows exactly which documents the answer came from
@@ -53,12 +57,12 @@ graph TD
     A[Traditional AI] --> B[Limited Knowledge]
     A --> C[Outdated Information]
     A --> D[May Hallucinate]
-    
+
     E[RAG System] --> F[Your Latest Data]
     E --> G[Factual Answers]
     E --> H[Shows Sources]
     E --> I[Private & Secure]
-    
+
     style A fill:#ffebee
     style E fill:#e8f5e8
 ```
@@ -67,37 +71,44 @@ graph TD
 
 ## Core Components
 
-### 1. **Document Store** ðŸ“š
+### 1. **Document Store**
+
 **What it is**: A digital library that stores all your documents
 **What it does**: Keeps your documents organized and searchable
 **Examples**: Confluence pages, PDFs, Word documents, databases
 
-### 2. **Vector Database** ðŸ§ 
+### 2. **Vector Database**
+
 **What it is**: A special type of database that understands meaning, not just words
 **What it does**: Stores "embeddings" (mathematical representations of text meaning)
-**Why it's special**: Can find documents that are *semantically* similar (same meaning, different words)
+**Why it's special**: Can find documents that are _semantically_ similar (same meaning, different words)
 
-### 3. **Embedding Model** ðŸ”„
+### 3. **Embedding Model**
+
 **What it is**: An AI that converts text into numbers (vectors)
 **What it does**: Transforms both your documents and questions into a format the computer can compare
 **Example**: "car" and "automobile" would have very similar vector representations
 
-### 4. **Retrieval System** ðŸ”
+### 4. **Retrieval System**
+
 **What it is**: The search engine of your RAG system
 **What it does**: Finds the most relevant documents for your question
 **How it works**: Compares your question's vector with document vectors
 
-### 5. **Language Model (LLM)** ðŸ¤–
+### 5. **Language Model (LLM)**
+
 **What it is**: The AI that generates human-like responses
 **What it does**: Takes the relevant documents and your question, then writes a comprehensive answer
 **Examples**: GPT, Claude, Llama
 
-### 6. **Reranker** âš¡
+### 6. **Reranker**
+
 **What it is**: A quality control system for search results
 **What it does**: Re-orders search results to put the most relevant documents first
 **Why it's needed**: Improves answer accuracy by prioritizing better sources
 
-### 7. **Hybrid Search Engine** ðŸŽ¯
+### 7. **Hybrid Search Engine**
+
 **What it is**: Search that combines dense vector retrieval with keyword-based lexical retrieval
 **What it does**: Runs dense search and keyword search, then combines the result sets with weighted Reciprocal Rank Fusion (RRF)
 **How it works**: Uses NVIDIA embeddings for semantic search and weighted keyword scoring over indexed payload text for lexical search
@@ -115,12 +126,12 @@ graph TB
         A[Web Chat Interface]
         B[Mobile App]
     end
-    
+
     subgraph "API Layer"
         C[REST API]
         D[Authentication]
     end
-    
+
     subgraph "RAG Pipeline"
         E[Query Processing]
         F[Vector Search]
@@ -128,19 +139,19 @@ graph TB
         H[Context Assembly]
         I[Answer Generation]
     end
-    
+
     subgraph "Data Storage"
         J[Vector Database<br/>Qdrant]
         K[Document Store<br/>Confluence]
         L[Chat History<br/>PostgreSQL]
     end
-    
+
     subgraph "AI Services"
         M[Embedding Model<br/>NVIDIA]
         N[LLM<br/>Llama 3.3]
         O[Rerank Model<br/>Mistral 4B]
     end
-    
+
     A --> C
     B --> C
     C --> D
@@ -153,10 +164,10 @@ graph TB
     H --> I
     I --> N
     I --> A
-    
+
     F --> M
     K --> M
-    
+
     style A fill:#2196f3,stroke:#1976d2,stroke-width:2px,color:#ffffff
     style J fill:#ff9800,stroke:#f57c00,stroke-width:2px,color:#ffffff
     style M fill:#9c27b0,stroke:#7b1fa2,stroke-width:2px,color:#ffffff
@@ -172,14 +183,14 @@ graph TB
         A2[Real-time Messaging]
         A3[Source Citations]
     end
-    
+
     subgraph "Backend Services"
         B1[FastAPI Server]
         B2[Authentication Service]
         B3[Chat Management]
         B4[Health Monitoring]
     end
-    
+
     subgraph "RAG Core Engine"
         C1[Query Processor]
         C2[Hybrid Search Engine]
@@ -187,31 +198,31 @@ graph TB
         C4[Response Generator]
         C5[Citation Tracker]
     end
-    
+
     subgraph "Search Components"
         D1[Dense Search<br/>Vector Similarity]
         D2[Sparse Search<br/>Keyword Matching]
         D3[Reciprocal Rank Fusion]
     end
-    
+
     subgraph "Data Processing"
         E1[Document Chunker]
         E2[Embedding Generator]
         E3[Metadata Extractor]
     end
-    
+
     subgraph "External Storage"
         F1[Qdrant Vector DB]
         F2[Confluence API]
         F3[PostgreSQL Database]
     end
-    
+
     subgraph "AI Models"
         G1[NVIDIA Embeddings]
         G2[Llama 3.3 LLM]
         G3[Mistral Reranker]
     end
-    
+
     A1 --> B1
     B1 --> C1
     C1 --> C2
@@ -222,14 +233,14 @@ graph TB
     D3 --> C3
     C3 --> C4
     C4 --> A1
-    
+
     C2 --> F1
     C2 --> F2
     E1 --> E2
     E2 --> G1
     C4 --> G2
     D3 --> G3
-    
+
     style C1 fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
     style C2 fill:#ff9800,stroke:#f57c00,stroke-width:2px,color:#ffffff
     style F1 fill:#9c27b0,stroke:#7b1fa2,stroke-width:2px,color:#ffffff
@@ -250,7 +261,7 @@ sequenceDiagram
     participant Chunker
     participant Embedder
     participant VectorDB
-    
+
     User->>System: Trigger document sync
     System->>Confluence: Fetch latest pages
     Confluence-->>System: Return documents
@@ -261,7 +272,7 @@ sequenceDiagram
     System->>VectorDB: Store vectors + metadata
     VectorDB-->>System: Confirm storage
     System-->>User: Sync complete
-    
+
     Note over Chunker: Smart chunking preserves context<br/>while staying under token limits
     Note over Embedder: Creates mathematical representations<br/>that capture semantic meaning
 ```
@@ -277,25 +288,25 @@ sequenceDiagram
     participant Reranker
     participant LLM
     participant UI
-    
+
     User->>API: "How do I reset my password?"
     API->>QueryProcessor: Process query
     QueryProcessor->>QueryProcessor: Clean & optimize query
     QueryProcessor->>HybridSearch: Dense vector search + keyword retrieval
-    
+
     HybridSearch->>HybridSearch: Dense search (embeddings)
     HybridSearch->>HybridSearch: Keyword scoring over payload text
     HybridSearch->>HybridSearch: Weighted local RRF fusion
-    
+
     HybridSearch-->>Reranker: Top 20 candidates
     Reranker->>Reranker: Cross-encoder reranking
     Reranker-->>QueryProcessor: Top 8 best matches
-    
+
     QueryProcessor->>LLM: Generate answer with context
     LLM-->>API: Generated response + citations
     API-->>UI: Stream response to user
     UI-->>User: Display answer with sources
-    
+
     Note over HybridSearch: Single query combines semantic<br/>and lexical search efficiently
     Note over Reranker: AI model ensures precise<br/>relevance scoring
 ```
@@ -305,21 +316,21 @@ sequenceDiagram
 ```mermaid
 graph TD
     A["User Query: password reset"] --> B[Qdrant Hybrid Search]
-    
+
     B --> C[Dense Vector Search]
     B --> D[Keyword Payload Search]
-    
+
     C --> E["Semantic Similarity | Neural embeddings"]
     D --> F["Lexical Matching | weighted keyword score"]
-    
+
     E --> G[Weighted RRF Fusion]
     F --> G
-    
+
     G --> H[Top 20 Candidates]
     H --> I[AI Cross-Encoder Reranker]
     I --> J[Final Top 8 Results]
     J --> K[Answer Generation]
-    
+
     style A fill:#2196f3,stroke:#1976d2,stroke-width:2px,color:#ffffff
     style B fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
     style G fill:#ff9800,stroke:#f57c00,stroke-width:2px,color:#ffffff
@@ -353,6 +364,7 @@ graph TD
     H --> G
     G --> I[LLM Answer]
 ```
+
 ### Document Chunking Strategy
 
 **Problem**: AI models have token limits, but documents can be very long.
@@ -364,17 +376,17 @@ graph LR
     A --> C["Chunk 2 | 800 words + overlap"]
     A --> D["Chunk 3 | 800 words + overlap"]
     A --> E["Chunk N | Final chunk"]
-    
+
     B --> F[Embedding 1]
     C --> G[Embedding 2]
     D --> H[Embedding 3]
     E --> I[Embedding N]
-    
+
     F --> J[Vector Database]
     G --> J
     H --> J
 
-    
+
     style A fill:#f44336,stroke:#d32f2f,stroke-width:2px,color:#ffffff
     style J fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
 ```
@@ -387,17 +399,17 @@ Think of embeddings like a **GPS coordinate system for meanings**:
 graph TD
     A["Text: The car is red"] --> B[Embedding Model]
     B --> C["Vector: [0.2, -0.8, 0.5, 0.1, ...] | 1536 dimensions"]
-    
+
     D["Text: The automobile is crimson"] --> B
     B --> E["Vector: [0.3, -0.7, 0.6, 0.0, ...] | Similar to first!"]
-    
+
     F["Text: I love pizza"] --> B
     B --> G["Vector: [-0.5, 0.9, -0.2, 0.8, ...] | Very different"]
-    
+
     C --> H[Similar meanings = Similar vectors]
     E --> H
     G --> I[Different meanings = Different vectors]
-    
+
     style C fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
     style E fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
     style G fill:#f44336,stroke:#d32f2f,stroke-width:2px,color:#ffffff
@@ -410,31 +422,31 @@ graph TD
 ```mermaid
 graph TD
     A["Initial Search Results | Vector similarity scores"] --> B[Cross-Encoder Reranker]
-    
+
     B --> C["Analyzes query + document together | More expensive but accurate"]
-    
+
     C --> D["Reordered Results | Best matches first"]
-    
+
     subgraph "Before Reranking"
         E["1. Document A - Score: 0.85"]
         F["2. Document B - Score: 0.82"]
         G["3. Document C - Score: 0.80"]
     end
-    
+
     subgraph "After Reranking"
         H["1. Document C - Score: 0.95"]
         I["2. Document A - Score: 0.88"]
         J["3. Document B - Score: 0.75"]
     end
-    
+
     E --> B
     F --> B
     G --> B
-    
+
     B --> H
     B --> I
     B --> J
-    
+
     style C fill:#ff9800,stroke:#f57c00,stroke-width:2px,color:#ffffff
     style H fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
 ```
@@ -473,6 +485,7 @@ DELETE /api/ingest/reset
 ```
 
 Use reindex endpoints when Qdrant and Postgres drift, when the embedding model changes, or when chunking behavior changes.
+
 ### 2. **Streaming Responses**
 
 Real-time answer generation for better user experience:
@@ -483,20 +496,20 @@ sequenceDiagram
     participant Frontend
     participant Backend
     participant LLM
-    
+
     User->>Frontend: Submit question
     Frontend->>Backend: HTTP request
     Backend->>LLM: Generate answer (stream=true)
-    
+
     loop Real-time streaming
         LLM-->>Backend: Token chunk
         Backend-->>Frontend: Send token
         Frontend-->>User: Display token
     end
-    
+
     Backend-->>Frontend: Stream complete
     Frontend-->>User: Show sources
-    
+
     Note over User,LLM: User sees answer being<br/>typed in real-time
 ```
 
@@ -508,18 +521,18 @@ Tracks which documents contributed to each answer:
 graph TD
     A[Retrieved Documents] --> B[Answer Generation]
     B --> C[Track Source References]
-    
+
     C --> D[Inline Citations]
     C --> E[Source List]
-    
+
     subgraph "Example Output"
         F["Answer with citations [1], [2]"]
         G["Sources: [1] User Guide [2] Admin Manual"]
     end
-    
+
     D --> F
     E --> G
-    
+
     style F fill:#2196f3,stroke:#1976d2,stroke-width:2px,color:#ffffff
     style G fill:#9c27b0,stroke:#7b1fa2,stroke-width:2px,color:#ffffff
 ```
@@ -529,16 +542,19 @@ graph TD
 ## Best Practices
 
 ### 1. **Document Quality**
+
 - **Structure**: Use clear headings and sections
 - **Completeness**: Ensure important information isn't fragmented
 - **Freshness**: Keep documents updated regularly
 
 ### 2. **Chunking Strategy**
+
 - **Size**: 800-1600 tokens per chunk (optimal for most models)
 - **Overlap**: 10-20% overlap between chunks to preserve context
 - **Boundaries**: Split at natural boundaries (paragraphs, sections)
 
 ### 3. **Search Optimization**
+
 - **Weighted Hybrid Retrieval**: Combine dense vector search and keyword scoring with weighted RRF
 - **Keyword Scoring**: Use title, heading, and content weighting for exact-term recall
 - **Cross-Encoder Reranking**: Use specialized models for final ranking
@@ -552,19 +568,19 @@ graph TD
     A[Performance Optimization] --> B[Retrieval Speed]
     A --> C[Answer Quality]
     A --> D[Cost Efficiency]
-    
+
     B --> B1[Vector Index Optimization]
     B --> B2[Batch Processing]
     B --> B3[Caching Strategies]
-    
+
     C --> C1[Chunk Size Tuning]
     C --> C2[Reranking Models]
     C --> C3[Context Window Management]
-    
+
     D --> D1[Model Selection]
     D --> D2[Request Batching]
     D --> D3[Resource Monitoring]
-    
+
     style A fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
     style B fill:#2196f3,stroke:#1976d2,stroke-width:2px,color:#ffffff
     style C fill:#ff9800,stroke:#f57c00,stroke-width:2px,color:#ffffff
@@ -583,23 +599,23 @@ graph TD
     A --> C[Database Status]
     A --> D[AI Service Status]
     A --> E[Query Performance]
-    
+
     B --> B1[Response Times]
     B --> B2[Error Rates]
     B --> B3[Throughput]
-    
+
     C --> C1[Vector DB Connection]
     C --> C2[Document Sync Status]
     C --> C3[Storage Usage]
-    
+
     D --> D1[Model Availability]
     D --> D2[Token Usage]
     D --> D3[Rate Limits]
-    
+
     E --> E1[Search Latency]
     E --> E2[Answer Quality Scores]
     E --> E3[User Satisfaction]
-    
+
     style A fill:#4caf50,stroke:#388e3c,stroke-width:2px,color:#ffffff
 ```
 
@@ -745,5 +761,3 @@ This system architecture ensures your RAG implementation is robust, efficient, a
 **Field Weighting**: Assigning different importance levels to titles, headings, and content
 **Token**: The basic unit of text processing in AI models (roughly 0.75 words)  
 **Hallucination**: When AI generates information that sounds plausible but is factually incorrect
-
-
